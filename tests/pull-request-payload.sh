@@ -30,12 +30,16 @@ view_debug_output() { :; }
 
 GITHUB_OUTPUT="$tmp_dir/outputs"
 GITHUB_REPOSITORY=example/translations
+export GITHUB_TOKEN=test
+unset GH_TOKEN
 INPUT_PULL_REQUEST_TITLE='Update translations'
 INPUT_PULL_REQUEST_BASE_BRANCH_NAME=main
 INPUT_PULL_REQUEST_LABELS=
 INPUT_PULL_REQUEST_ASSIGNEES=
 INPUT_PULL_REQUEST_REVIEWERS=
 INPUT_PULL_REQUEST_TEAM_REVIEWERS=
+
+failed=0
 
 check_payload() {
   local name=$1 input=$2 expected=$3
@@ -51,7 +55,7 @@ check_payload() {
   else
     printf 'FAIL %s\n' "$name" >&2
     cat "$tmp_dir/log" >&2
-    return 1
+    failed=1
   fi
 }
 
@@ -62,3 +66,5 @@ check_payload 'literal newline escape' 'first\nsecond' $'first\nsecond'
 check_payload 'actual newline' $'first\nsecond' $'first\nsecond'
 check_payload 'literal escaped quote and tab' 'Update \"strings\"\t' 'Update \"strings\"\t'
 check_payload 'empty body' '' ''
+
+exit "$failed"
