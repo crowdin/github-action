@@ -1,4 +1,4 @@
-FROM crowdin/cli:5.6.0
+FROM crowdin/cli:5.6.1
 
 RUN apk --no-cache add curl git git-lfs jq gnupg su-exec;
 
