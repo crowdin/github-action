@@ -63,6 +63,7 @@ export interface Inputs {
   cliVersion: string;
   useInstalledCli: boolean;
   npmRegistryUrl: string;
+  npmRegistryToken: string;
 
   debugMode: boolean;
 }
@@ -130,6 +131,7 @@ export function readInputs(): Inputs {
     cliVersion: str('cli_version', DEFAULT_CLI_VERSION).trim(),
     useInstalledCli: bool('use_installed_cli'),
     npmRegistryUrl: str('npm_registry_url', 'https://registry.npmjs.org').trim(),
+    npmRegistryToken: str('npm_registry_token').trim(),
 
     debugMode: bool('debug_mode') || Boolean(process.env.RUNNER_DEBUG),
   };
