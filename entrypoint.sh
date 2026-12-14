@@ -192,7 +192,14 @@ create_pull_request() {
         LABELS_DATA="{\"labels\":${PULL_REQUEST_LABELS}}"
 
         # add labels to created pull request
-        curl -sSL -H "${AUTH_HEADER}" -H "${HEADER}" -X PATCH --data "${LABELS_DATA}" "${ISSUE_URL}"
+        LABELS_RESPONSE=$(curl -sSL -w "\n%{http_code}" -H "${AUTH_HEADER}" -H "${HEADER}" -X PATCH --data "${LABELS_DATA}" "${ISSUE_URL}")
+        LABELS_HTTP_CODE=$(echo "$LABELS_RESPONSE" | tail -n1)
+        LABELS_RESPONSE_BODY=$(echo "$LABELS_RESPONSE" | sed '$d')
+
+        if [ "$LABELS_HTTP_CODE" -lt 200 ] || [ "$LABELS_HTTP_CODE" -ge 300 ]; then
+          echo "::warning::Failed to add labels to pull request. HTTP status: $LABELS_HTTP_CODE"
+          echo "Response: $LABELS_RESPONSE_BODY"
+        fi
       else
         echo "JSON OF pull_request_labels IS INVALID: ${PULL_REQUEST_LABELS}"
       fi
