@@ -1,7 +1,7 @@
 import * as core from '@actions/core';
 
 /** Crowdin CLI version installed when `cli_version` is not set. Keep in sync with action.yml. */
-export const DEFAULT_CLI_VERSION = '5.5.0';
+export const DEFAULT_CLI_VERSION = '5.6.1';
 
 export interface Inputs {
   uploadSources: boolean;

@@ -28964,7 +28964,7 @@ async function pushToBranch(inputs, signing) {
 }
 
 // src/inputs.ts
-var DEFAULT_CLI_VERSION = "5.5.0";
+var DEFAULT_CLI_VERSION = "5.6.1";
 var str = (name, fallback = "") => getInput(name) || fallback;
 var bool = (name) => getInput(name).trim().toLowerCase() === "true";
 function readInputs() {

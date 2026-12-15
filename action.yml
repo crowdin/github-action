@@ -142,8 +142,8 @@ inputs:
 
   # Crowdin CLI installation
   cli_version:
-    description: 'Crowdin CLI version (e.g. "5.5.0") or npm dist-tag (e.g. "latest") to install'
-    default: '5.5.0'
+    description: 'Crowdin CLI version (e.g. "5.6.1") or npm dist-tag (e.g. "latest") to install'
+    default: '5.6.1'
     required: false
   use_installed_cli:
     description: 'Use the `crowdin` executable already available on PATH instead of downloading it'

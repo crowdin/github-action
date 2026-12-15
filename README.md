@@ -204,7 +204,7 @@ The action downloads the native [Crowdin CLI](https://crowdin.github.io/crowdin-
 
 | Option              | Description                                                                                          | Example value                                |
 |---------------------|------------------------------------------------------------------------------------------------------|----------------------------------------------|
-| `cli_version`       | Crowdin CLI version or npm dist-tag to install                                                       | `5.5.0` (default), `latest`                  |
+| `cli_version`       | Crowdin CLI version or npm dist-tag to install                                                       | `5.6.1` (default), `latest`                  |
 | `use_installed_cli` | Use the `crowdin` executable already available on `PATH` instead of downloading it                   | `false` (default)                            |
 | `npm_registry_url`  | npm registry to download the CLI from, e.g. an internal mirror for restricted networks               | `https://registry.npmjs.org` (default)       |
 | `npm_registry_token` | Bearer token for an authenticated `npm_registry_url`; only sent to the registry's own origin        | `${{ secrets.NPM_REGISTRY_TOKEN }}`          |
@@ -216,7 +216,7 @@ To let [Renovate](https://docs.renovatebot.com/) keep the CLI version up to date
 ```yaml
 env:
   # renovate: datasource=npm depName=@crowdin/cli-linux-x64
-  CROWDIN_CLI_VERSION: '5.5.0'
+  CROWDIN_CLI_VERSION: '5.6.1'
 
 steps:
   - uses: crowdin/github-action@v4
